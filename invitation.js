@@ -2,8 +2,6 @@ const cover = document.getElementById("cover");
 const inside = document.getElementById("invitation");
 const openButton = document.getElementById("open");
 const closeButton = document.getElementById("close");
-const scrollCue = document.querySelector(".scroll-cue");
-const continuous = window.matchMedia("(max-width: 800px), (max-width: 1024px) and (pointer: coarse)");
 const timer = document.getElementById("timer");
 const units = timer.querySelectorAll("strong");
 const caption = document.getElementById("count-title");
@@ -37,7 +35,7 @@ function updateCountdown(now = Date.now()) {
     if (node.textContent !== value) {
       const previous = node.textContent;
       node.textContent = value;
-      if (previous && node.animate && inside.classList.contains("shown") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (previous && cover.hidden && !timer.hidden && node.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         node.animate([{opacity:.62,transform:"translateY(-3px)"},{opacity:1,transform:"translateY(0)"}],{duration:310,easing:"ease-out"});
       }
     }
@@ -46,7 +44,7 @@ function updateCountdown(now = Date.now()) {
 
 let turning = false;
 async function openCard() {
-  if (turning || cover.hidden || continuous.matches) return;
+  if (turning || cover.hidden) return;
   turning = true;
   const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches && !!cover.animate;
   const vertical = getComputedStyle(cover.querySelector(".cover-grid")).gridTemplateColumns.split(" ").length === 1;
@@ -99,7 +97,6 @@ async function openCard() {
   }
   document.getElementById("names").focus({preventScroll:true});
   turning = false;
-  if (continuous.matches) syncLayout();
 }
 function showCover() {
   if (turning || !cover.hidden) return;
@@ -112,19 +109,15 @@ function showCover() {
   openButton.focus({preventScroll:true});
 }
 openButton.addEventListener("click", openCard);
-function scrollToSection(section, focusTarget) {
-  focusTarget.focus({preventScroll:true});
-  section.scrollIntoView({behavior: motionPreference.matches ? "instant" : "smooth", block:"start"});
-}
-scrollCue.addEventListener("click", () => scrollToSection(inside, document.getElementById("names")));
-closeButton.addEventListener("click", () => {
-  if (continuous.matches) scrollToSection(cover, scrollCue);
-  else showCover();
+closeButton.addEventListener("click", showCover);
+document.querySelector(".scroll-cue").addEventListener("click", () => {
+  document.getElementById("ceremony").focus({preventScroll:true});
+  document.getElementById("events").scrollIntoView({behavior:motionPreference.matches ? "instant" : "smooth"});
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") showCover(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
 updateCountdown();
-setInterval(() => { if (!document.hidden && inside.classList.contains("shown")) updateCountdown(); }, 1000);
+setInterval(() => { if (cover.hidden && !document.hidden) updateCountdown(); }, 1000);
 
 // Keep the motion in the margins, clear of the couple and the invitation text.
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -155,13 +148,13 @@ function setPetals() {
 function revealDetails() {
   revealObserver?.disconnect();
   for (const item of revealItems) item.classList.remove("seen", "coming");
-  if (!inside.classList.contains("shown") || motionPreference.matches || !("IntersectionObserver" in window)) return;
+  if (!cover.hidden || !inside.classList.contains("shown") || motionPreference.matches || !("IntersectionObserver" in window)) return;
   const openedAt = performance.now();
   revealObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const el = entry.target;
-      const initial = continuous.matches ? 0 : Math.max(0, 810 - (performance.now() - openedAt));
+      const initial = Math.max(0, 810 - (performance.now() - openedAt));
       const stagger = initial && el === revealItems[1] ? 125 : 0;
       el.style.setProperty("--lag", initial + stagger + "ms");
       el.classList.remove("coming");
@@ -196,23 +189,5 @@ function shower() {
     ],{delay:550+i*44,duration:2400+(i%4)*345,easing:"ease-in",fill:"both"}).finished.then(()=>p.remove(),()=>p.remove());
   }
 }
-// Keep the visible part of the invitation in place across orientation changes.
-function syncLayout() {
-  if (turning) return;
-  const top = inside.getBoundingClientRect().top;
-  const reading = inside.classList.contains("shown") && top < innerHeight / 2;
-  const stacked = continuous.matches;
-  document.documentElement.classList.toggle("continuous", stacked);
-  cover.hidden = !stacked && reading;
-  inside.classList.toggle("shown", stacked || reading);
-  openButton.setAttribute("aria-expanded", String(cover.hidden));
-  closeButton.textContent = stacked ? "Back to top" : "Back to cover";
-  if (reading) window.scrollTo(0, inside.offsetTop - Math.min(0, top));
-  else if (!stacked) window.scrollTo(0, 0);
-  if (stacked || reading) updateCountdown();
-  revealDetails();
-}
 setPetals();
-syncLayout();
-continuous.addEventListener?.("change", syncLayout);
 motionPreference.addEventListener?.("change", () => {setPetals(); revealDetails()});

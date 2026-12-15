@@ -10,9 +10,9 @@
   <link rel="preload" as="font" href="assets/vibes.ttf" type="font/ttf" crossorigin>
   <link rel="preload" as="image" href="assets/doorway.jpg">
   <link rel="icon" href="assets/flower.svg">
-  <link rel="stylesheet" href="invitation.css?v=1942416">
+  <link rel="stylesheet" href="invitation.css?v=fold-2">
   <script>document.documentElement.className='interactive'</script>
-  <script defer src="invitation.js?v=1942416"></script>
+  <script defer src="invitation.js?v=fold-2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,9 +54,6 @@
             <svg viewBox="0 0 26 21" aria-hidden="true"><rect x="1" y="2" width="24" height="17" rx="1.7"/><path d="m2 3 9.4 7.9a2.5 2.5 0 0 0 3.2 0L24 3M2 18l8-7.6M24 18l-8-7.6"/></svg>
             Open invitation
           </button>
-          <button class="scroll-cue" type="button" aria-controls="invitation">
-            Scroll for details<span aria-hidden="true"></span>
-          </button>
         </div>
       </div>
       <div class="border" aria-hidden="true"><svg><use href="#flourish"/></svg><svg><use href="#flourish"/></svg><svg><use href="#flourish"/></svg><svg><use href="#flourish"/></svg></div>
@@ -69,14 +66,17 @@
         <img src="assets/flower.svg" class="crest" alt="">
         <h2 id="names" tabindex="-1">Thejas B Krishnan <i>&amp;</i> Krishnendu B</h2>
         <p>Together with our families, we invite you to join us<br class="wide"> and bless us as we begin our life together.</p>
+        <button class="scroll-cue" type="button" aria-controls="events">
+          Scroll for details<span aria-hidden="true"></span>
+        </button>
       </header>
-      <div class="events">
+      <div class="events" id="events">
         <section class="occasion" aria-labelledby="ceremony">
           <div class="schedule">
           <svg class="ceremony-art" viewBox="0 0 80 58" aria-hidden="true">
             <g><path d="M26 47h28M34 43h12l7 4H27l7-4ZM40 31v12M37 38h6M36 35h8M18 22h44c-7 10-37 10-44 0ZM22 25h36M32 30h16M36 32h8M40 19c-7-2-5-8 0-15 0 7 9 10 0 15ZM24 22c-6-1-5-6-2-11 1 5 7 8 2 11ZM56 22c6-1 5-6 2-11-1 5-7 8-2 11ZM40 19v3"/><path d="M17 46q5-6 10 0M53 46q5-6 10 0M10 48h60M15 51h50"/></g>
           </svg>
-          <h3 id="ceremony">Wedding</h3>
+          <h3 id="ceremony" tabindex="-1">Wedding</h3>
           <p class="day"><time datetime="2027-01-10">Sunday, 10 January 2027</time></p>
           <div class="times"><p>Sweekaranam <b>10:30 AM</b></p><p>Muhurtham <b>11:15 AM – 11:55 AM</b></p></div>
           </div>
