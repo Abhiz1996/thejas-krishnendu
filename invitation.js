@@ -110,10 +110,6 @@ function showCover() {
 }
 openButton.addEventListener("click", openCard);
 closeButton.addEventListener("click", showCover);
-document.querySelector(".scroll-cue").addEventListener("click", () => {
-  document.getElementById("ceremony").focus({preventScroll:true});
-  document.getElementById("events").scrollIntoView({behavior:motionPreference.matches ? "instant" : "smooth"});
-});
 document.addEventListener("keydown", e => { if (e.key === "Escape") showCover(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
 updateCountdown();
